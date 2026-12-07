@@ -3,6 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 from django.conf import settings
 import requests
+from math import radians,sin,cos,asin,sqrt
 
 DATA_DIR = Path(settings.BASE_DIR) / 'data'
 
@@ -74,3 +75,29 @@ def get_route(start,end):
 
     return points , miles
 
+
+def haversine(lat1,lng1,lat2,lng2):
+
+    R = 3958.8
+
+    dif_lat = lat1 - lat2
+    dif_lng = lng1 - lng2
+
+    a = sin(radians(dif_lat)/2)**2 + cos(radians(lat1)) * cos(radians(lat2)) * sin(radians(dif_lng)/2)**2
+
+    return 2 * R * asin(sqrt(a))
+
+
+def cumulative_miles(points):
+    cum = [0.0]
+
+    for i in range(1,len(points)):
+
+        lat1 , lng1 = points[i-1]
+        lat2 , lng2 = points[i]
+
+        gap = haversine(lat1=lat1,lng1=lng1,lat2=lat2,lng2=lng2)
+
+        cum.append(cum[-1]+gap)
+
+    return cum
