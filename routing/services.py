@@ -101,3 +101,23 @@ def cumulative_miles(points):
         cum.append(cum[-1]+gap)
 
     return cum
+
+
+def sample_route(points,cum,every=2):
+
+    lat , lng = (points[0])
+
+    samples = [ (lat, lng,0.0), ]
+
+    last_kept =(0.0)
+
+    for i in range(1,len(points)):
+        if cum[i] - last_kept >= every:
+            lat , lng = points[i]
+            samples.append((lat,lng,cum[i]))
+            last_kept = cum[i]
+    if samples[-1][2] != cum[-1]:
+        lat , lng = points[-1]
+        samples.append((lat,lng,cum[-1]))
+
+    return samples
