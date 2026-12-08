@@ -44,3 +44,5 @@ So based on the fuel price list csv there were around 620 canadian station which
 while testing noted ORS has moved from "api.openrouteservice.org" to "api.heigit.org/openrouteservice"
 
 City coordinates: SimpleMaps US Cities (simplemaps.com), CC BY 4.0.
+
+Built with an AI assistant as a mentor (concept explanations and code review); the implementation and debugging are my own
