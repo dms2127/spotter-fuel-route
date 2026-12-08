@@ -215,8 +215,8 @@ def calculate_cost(stops,total_miles,mpg=10):
             "city":station.city,
             "state": station.state,
             "price": station.price,
-            "mile": mile,
-            "gallons" : gallons,
+            "mile": round(mile,1),
+            "gallons" : round(gallons,1),
             "cost":cost
              }
             )
