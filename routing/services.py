@@ -159,3 +159,30 @@ def station_near_route(samples, max_miles = 10):
     return found
 
 
+def plan_fuel_stops(stations,total_miles,max_range=500):
+
+
+    current = 0.0
+    stops =[]
+
+    while current + max_range < total_miles:
+
+        reachable = []
+
+        for station , mile in stations:
+
+            if mile > current and mile <= current+max_range:
+
+                reachable.append((station,mile))
+
+        if not reachable:
+            raise ValueError("No fuel station within range")
+        
+        best = min(reachable, key=lambda item: item[0].price)
+        stops.append(best)
+
+        current = best[1]
+
+    return stops
+
+
