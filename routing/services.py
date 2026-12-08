@@ -5,6 +5,8 @@ from django.conf import settings
 import requests
 from math import radians,sin,cos,asin,sqrt
 from .models import FuelStation
+from decimal import Decimal
+
 
 DATA_DIR = Path(settings.BASE_DIR) / 'data'
 
@@ -184,5 +186,41 @@ def plan_fuel_stops(stations,total_miles,max_range=500):
         current = best[1]
 
     return stops
+
+
+def calculate_cost(stops,total_miles,mpg=10):
+
+    total = Decimal("0")
+    details = []
+
+    for i in range(len(stops)):
+
+        station , mile = stops[i]
+
+        if i == (len(stops)-1):
+            next_mile = total_miles
+        else:
+            next_mile = stops[i+1][1]
+
+        leg = next_mile - mile
+
+        gallons = leg/mpg
+
+        cost = (Decimal(str(gallons)) * station.price).quantize(Decimal("0.01"))
+
+        total += cost
+
+        details.append(
+            {"name":station.name,
+            "city":station.city,
+            "state": station.state,
+            "price": station.price,
+            "mile": mile,
+            "gallons" : gallons,
+            "cost":cost
+             }
+            )
+
+    return total , details
 
 
