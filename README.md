@@ -2,7 +2,7 @@
 Find and spot the best fuel station which has the lowest price
 
 ## Setup
-clone the project - 
+clone the project - https://github.com/dms2127/spotter-fuel-route
 
 before setting up the project create the virtual environment
 
@@ -43,4 +43,4 @@ So based on the fuel price list csv there were around 620 canadian station which
 ## Notes
 while testing noted ORS has moved from "api.openrouteservice.org" to "api.heigit.org/openrouteservice"
 
-City coordinates: SimpleMaps US Cities (simplemaps.com), CC BY 4.0." (the license requires it)
+City coordinates: SimpleMaps US Cities (simplemaps.com), CC BY 4.0.
