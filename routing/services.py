@@ -4,6 +4,7 @@ from pathlib import Path
 from django.conf import settings
 import requests
 from math import radians,sin,cos,asin,sqrt
+from .models import FuelStation
 
 DATA_DIR = Path(settings.BASE_DIR) / 'data'
 
@@ -121,3 +122,40 @@ def sample_route(points,cum,every=2):
         samples.append((lat,lng,cum[-1]))
 
     return samples
+
+
+def station_near_route(samples, max_miles = 10):
+
+    lats = [s[0] for s in samples]
+    lngs = [s[1] for s in samples]
+
+    found = []
+
+    candidates = FuelStation.objects.filter(
+        latitude__isnull = False,
+        latitude__range = (min(lats)-0.15 , max(lats)+0.15),
+        longitude__range = (min(lngs)-0.2 , max(lngs)+0.2),
+    )
+
+    for station in candidates:
+
+        best_dist = (float('inf'))
+        best_mile = None
+
+        for lat,lng,mile in samples:
+
+            d = haversine(station.latitude,station.longitude,lat,lng)
+
+            if d < best_dist:
+
+                best_dist = d
+                best_mile = mile
+
+        if best_dist <= max_miles:
+            found.append((station,best_mile))
+
+    found.sort(key= lambda item : item[1])
+
+    return found
+
+
